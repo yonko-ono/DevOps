@@ -8,7 +8,8 @@ This lab was originally made for a course with an outdated stack (Grafana 6.0, I
 
 ## Topology
 
-| Host | Role | Runtime | Services |
+| Host  | Role  | Runtime   | Services  |
+| ---   | ---   | ---       | ---       |
 | lab-main(i5, 16GB) | Heavy Lifting | Docker + QEMU/KVM | Jenkins, k3s, InfluxDB 3, Prometheus+Grafana, QaraTMS |
 | lab-runner (i7, 24GB | Build & Aux | Docker + GH Actions runner | Nexus OSS, LocalStack, Self-hosted runner |
 
