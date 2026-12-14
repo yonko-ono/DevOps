@@ -1,0 +1,54 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  yaml-lint:
+    name: Lint YAML
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install yamllint
+        run: pip install --quiet yamllint
+
+      - name: Run yamllint
+        run: yamllint -c .yamllint.yml -
+
+  shellcheck:
+      name: Lint shell scripts
+      runs-on: ubuntu-latest
+      steps:
+        - uses: actions/checkout@v4
+
+        - name: Run shellcheck
+          run: |
+            find . -name '*.sh' -not -path './.git/*' -print0 \
+              | xargs -0 -r shellcheck
+
+  compose-validate:
+      name: Validate compose files
+      runs-on: ubuntu-latest
+      steps:
+        - uses: actions/checkout@v4
+
+        - name: Validate every compose file
+          run: |
+            status=0
+            while IFS= read -r -d '' f; do
+            dir=$(dirname "$f")
+
+            # Real secrets are gitignored, so create placeholders for any
+            # file-based secrets the compose file references.
+            grep -oE 'file:[[:space:]]*\.secrets/[A-Za-z0-9_.-]+' "$f" \
+            | sed -E 's/file:[[space:]]*\.\///' \
+            | while read -r s; do
+                mkdir -p "$dir/$(dirname "$s")"
+                [ -f "$dir/$s" ] || echo "ci-placeholder" > "$dir/$s"
+              done
+
+            echo "Checking $f"
+            if ! docker compose -f "$f" config --quiet;

@@ -1,0 +1,14 @@
+services:
+  jenkins:
+    image: jenkins/jenkins:${JENKINS_TAG}
+    container_name: jenkins
+    user: "1000:1000"
+    ports:
+      - "${JENKINS_IP}:8080:8080"
+      - "${JENKINS_IP}:50000:50000"
+    volumes:
+      - jenkins_home:/var/jenkins_home
+    restart: unless-stopped
+
+volumes:
+  jenkins_home:
