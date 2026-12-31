@@ -12,4 +12,3 @@ services:
     environemnt:
       - TZ=${KOMGA_TZ:-UTC}
       - JAVA_TOOL_OPTIONS=-Xmx${KOMGA_MAX_MEMORY:-1g}
-
