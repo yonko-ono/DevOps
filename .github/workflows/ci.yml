@@ -45,13 +45,15 @@ jobs:
 
             # Real secrets are gitignored, so create placeholders for any
             # file-based secrets the compose file references.
+            while read -r s; do
+            [ -< "$s" ] && continue
+            mkdir -p "$dir/$(dirname "$s")"
+            [ -f "$dir/$s" ] || echo "ci-placeholder" > "$dir/$s"
+            done < <(
             secret_re='file:[[:space:]]*\.secrets/[A-Za-z0-9_.-]+'
             grep -oE "$secret_re" "$f" \
               | sed -E 's/file:[[:space:]]*//' \
-              | while read -r s; do
-                  mkdir -p "$dir/$(dirname "$s")"
-                  [ -f "$dir/$s" ] || echo "ci-placeholder" > "$dir/$s"
-                done
+            )
 
             echo "Checking $f"
             if ! docker compose -f "$f" config --quiet; then
