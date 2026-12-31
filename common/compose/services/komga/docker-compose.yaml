@@ -1,6 +1,7 @@
 services:
   komga:
     image: gotson/komga:${KOMGA_IMAGE_TAG}
+    restart: ${KOMGA_RESTART_POLICY}
     container_name: ${KOMGA_CONTAINER_NAME}
     user: "${KOMGA_UID:1000}:${KOMGA_GID:-1000}"
     ports:
@@ -11,5 +12,4 @@ services:
     environemnt:
       - TZ=${KOMGA_TZ:-UTC}
       - JAVA_TOOL_OPTIONS=-Xmx${KOMGA_MAX_MEMORY:-1g}
-    restart: ${KOMGA_RESTART_POLICY}
 
