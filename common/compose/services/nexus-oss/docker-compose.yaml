@@ -1,0 +1,16 @@
+services:
+  nexus:
+    image: sonatype/nexus3:${NEXUS_TAG}
+    container_name: nexus
+    ports:
+      - "${NEXUS_IP}:8081:8081"
+      - "${NEXUS_IP}:8082:8082"
+      - "${NEXUS_IP}:8083:8083"
+    volumes:
+      - nexus-data:/nexus-data
+    environment:
+      - INSTALL4J_ADD_VM_PARAMS=${NEXUS_ADD_VM_PARAMS}
+    restart: unless-stopped
+
+volumes:
+  nexus-data:
