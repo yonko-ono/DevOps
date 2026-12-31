@@ -1,7 +1,25 @@
+
 .env
 !.env.example
+# QEMU/libvirt VM artifacts
 *.qcow2
 *.iso
+*.raw
+*.iso
+*.fd
+*.xml
+*.pid
+*.monitor
+*.serial
+*.log
+# Cloud-init generated seed image
+*-seed.iso
+cidata.iso
+*_cidata.qcow2
+*-user-data*
+!*-user-data.*.tpl
+# SSH
 id_*
 !id_*.pub
 secrets/
+
